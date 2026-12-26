@@ -1,6 +1,6 @@
 {
-  "greetings": "سلام این Nextjs-jetpack فارسی است",
-  "sample": "نمونه",
-  "tailwind": "Tailwind باکس تست",
-  "lorem": "لورم ایپسوم لورم ایپسوم لورم ایپسوم لورم ایپسوم لورم ایپسوم"
+  "site-name": "Nextjs Jetpack",
+  "description": "کیت شروع Next.js که دو زبان، تم، دریافت داده و تست‌ها در آن از قبل آماده است.",
+  "copy": "کپی",
+  "copied": "کپی شد"
 }

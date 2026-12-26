@@ -1,17 +1,20 @@
 'use client';
 
-import { Button } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
+
+import { ActionLink } from '@/modules/common/ui/components/action-link';
+import { EmptySlot } from '@/modules/common/ui/components/empty-slot';
 
 export default function ErrorPage({ retry }: { retry: () => void }) {
   const t = useTranslations('error');
 
   return (
-    <>
-      <h1>{t('client-error')}</h1>
-      <Button mt={4} onClick={retry}>
-        {t('retry')}
-      </Button>
-    </>
+    <EmptySlot title={t('client-error')} hint={t('client-error-hint')}>
+      <ActionLink asChild>
+        <button type='button' onClick={retry}>
+          {t('retry')}
+        </button>
+      </ActionLink>
+    </EmptySlot>
   );
 }

@@ -1,18 +1,46 @@
-import { Flex, Text } from '@chakra-ui/react';
+import { Box, Flex, Link } from '@chakra-ui/react';
+import { useTranslations } from 'next-intl';
+
+import { repositoryUrl } from '@/modules/core/project';
 
 export function Footer() {
+  const t = useTranslations('footer');
+
+  const links = [
+    { name: t('source'), href: repositoryUrl },
+    { name: t('issues'), href: `${repositoryUrl}/issues` },
+  ];
+
   return (
-    <Flex
+    <Box
       as='footer'
-      p={4}
-      justifyContent={['center', 'flex-start']}
-      w={['100%', '85%', '80%']}
-      maxW='1200px'
-      mx='auto'
+      bg='ink'
+      color='paper'
+      px={{ base: 4, md: 8 }}
+      py={8}
+      css={{ '--focus': 'var(--color-paper)' }}
     >
-      <Text textAlign='center' fontSize='sm' color='gray.500'>
-        © {new Date().getFullYear()} MIT - Amirsina Shadkami
-      </Text>
-    </Flex>
+      <Flex
+        maxW='76rem'
+        mx='auto'
+        gap={{ base: 3, md: 8 }}
+        direction={{ base: 'column', md: 'row' }}
+        fontSize='sm'
+      >
+        <Box>{t('author')}</Box>
+        <Box me='auto'>{t('license')}</Box>
+        {links.map(({ name, href }) => (
+          <Link
+            key={href}
+            href={href}
+            color='sage'
+            textDecoration='underline'
+            textUnderlineOffset='3px'
+          >
+            {name}
+          </Link>
+        ))}
+      </Flex>
+    </Box>
   );
 }

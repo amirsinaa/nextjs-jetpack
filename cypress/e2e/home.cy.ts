@@ -3,14 +3,14 @@ describe('Home page', () => {
     cy.visit('/en');
   });
 
-  it('opens the tech stack drawer', () => {
-    cy.contains('button', 'More info').click();
-    cy.contains('a', 'TypeScript').should('be.visible');
+  it('shows the details of a part', () => {
+    cy.contains('button', 'TypeScript').click();
+    cy.contains('a', 'TypeScript docs').should('be.visible');
   });
 
   it('switches the language and the text direction', () => {
     cy.get('html').should('have.attr', 'dir', 'ltr');
-    cy.contains('a', 'FA').click();
+    cy.contains('a', 'فارسی').click();
     cy.location('pathname').should('eq', '/');
     cy.get('html').should('have.attr', 'dir', 'rtl');
   });

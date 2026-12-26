@@ -1,5 +1,8 @@
 {
-  "not-found": "404 – Not found",
-  "client-error": "Something went wrong",
-  "retry": "Try again"
+  "not-found": "This page is not in the box",
+  "not-found-hint": "The address may be wrong, or the page may have moved.",
+  "client-error": "This page stopped working",
+  "client-error-hint": "Try loading it again. If it keeps happening, report it on GitHub.",
+  "retry": "Try again",
+  "back-home": "Go to the home page"
 }

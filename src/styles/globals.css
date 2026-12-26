@@ -2,3 +2,24 @@
 
 @import "tailwindcss";
 @import "nprogress/nprogress.css";
+
+@theme static {
+  --color-sage: #a4be7b;
+  --color-pine: #285430;
+  --color-ink: #12241a;
+  --color-paper: #f5f8f0;
+  --color-signal: #e8401c;
+
+  --font-heading: var(--font-kufam), "Vazirmatn", sans-serif;
+  --font-body: var(--font-vazirmatn), "Vazirmatn", sans-serif;
+}
+
+#nprogress .bar {
+  height: 4px;
+  background: var(--color-signal);
+}
+
+#nprogress .peg,
+#nprogress .spinner {
+  display: none;
+}

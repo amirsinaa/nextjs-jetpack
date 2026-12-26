@@ -1,8 +1,20 @@
 {
-  "nextjp": "Nextjs jetpack a full featured nextjs template",
-  "home-more": "More info",
-  "home-more-info-button": "Read more about us ... !!!",
-  "multi-lang-and-rtl": "Multi-Language and RTL support",
-  "test-translation": "Test Translation",
-  "close": "Close"
+  "title": "A Next.js starter kit with every part in the box",
+  "intro": "Two languages, theming, data fetching and tests are already set up and working together. Clone it and go straight to your own first page.",
+  "start": "Get started",
+  "source": "Code on GitHub",
+  "parts-title": "What is in the box",
+  "part": "Part {number}",
+  "source-path": "In the code",
+  "docs": "{name} docs",
+  "steps-title": "Up and running in three commands",
+  "step-clone": "Clone it",
+  "step-clone-note": "You get the whole kit, with its history.",
+  "step-install": "Install the parts",
+  "step-install-note": "Needs Node.js 22.12 or newer, and pnpm.",
+  "step-run": "Run it",
+  "step-run-note": "Your copy of this site opens on localhost:3000.",
+  "direction-title": "One layout, two directions",
+  "direction-intro": "The components say start and end, never left and right. Drag the line to compare the same card in English and Persian.",
+  "direction-control": "Move the line between English and Persian"
 }

@@ -1,8 +1,17 @@
-import { Button } from '@chakra-ui/react';
+import { Link } from '@chakra-ui/react';
 import { useLocale } from 'next-intl';
 
-import { Link, usePathname } from '@/modules/core/i18n/navigation';
-import { routing } from '@/modules/core/i18n/routing';
+import { Link as NextLink, usePathname } from '@/modules/core/i18n/navigation';
+import {
+  type AppLocale,
+  localeDirections,
+  routing,
+} from '@/modules/core/i18n/routing';
+
+const languageNames: Record<AppLocale, string> = {
+  fa: 'فارسی',
+  en: 'English',
+};
 
 export function LanguageSwitcher() {
   const pathname = usePathname();
@@ -12,20 +21,25 @@ export function LanguageSwitcher() {
     routing.defaultLocale;
 
   return (
-    <Button
+    <Link
       asChild
-      size='sm'
-      px={3}
-      rounded='md'
-      alignSelf={{ base: 'flex-start', md: 'center' }}
-      ms={{ base: 3, md: 0 }}
-      color='white'
-      bg='nextjp.100'
-      _hover={{ bg: 'nextjp.200', color: 'white' }}
+      alignItems='center'
+      justifyContent='center'
+      h='100%'
+      px={{ base: 3, sm: 5 }}
+      bg='ink'
+      color='paper'
+      fontWeight={700}
+      _hover={{ bg: 'pine', textDecoration: 'none' }}
     >
-      <Link href={pathname} locale={targetLocale}>
-        {targetLocale.toUpperCase()}
-      </Link>
-    </Button>
+      <NextLink
+        href={pathname}
+        locale={targetLocale}
+        lang={targetLocale}
+        dir={localeDirections[targetLocale]}
+      >
+        {languageNames[targetLocale]}
+      </NextLink>
+    </Link>
   );
 }

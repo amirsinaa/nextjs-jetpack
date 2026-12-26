@@ -1,0 +1,10 @@
+{
+  "title": "Chakra UI or Tailwind, the same colors",
+  "intro": "Both libraries read their colors and fonts from one stylesheet, so you can use either, or mix them on one page. The two cards below look the same and are built differently.",
+  "card-title": "Fuel tank",
+  "card-text": "Fits either side of the frame.",
+  "card-action": "Attach",
+  "built-with": "Built with {name}",
+  "colors-title": "The palette",
+  "colors-intro": "Change a value in src/styles/globals.css and both libraries follow."
+}
