@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/knip/schema.json",
   "entry": ["src/**/*.{ts,tsx}", "ecosystem.config.js"],
-  "ignoreBinaries": ["pm2"]
+  "ignoreBinaries": ["pm2"],
+  "ignoreDependencies": ["@netlify/plugin-nextjs"]
 }
