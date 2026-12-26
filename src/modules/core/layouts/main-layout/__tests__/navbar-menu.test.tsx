@@ -21,9 +21,9 @@ async function openMenu(pathname: string, locale: AppLocale) {
 
 describe('NavbarMenu', () => {
   it.each([
-    { locale: 'fa', pathname: '/about', label: 'EN', href: '/en/about' },
-    { locale: 'fa', pathname: '/', label: 'EN', href: '/en' },
-    { locale: 'en', pathname: '/en/about', label: 'FA', href: '/fa/about' },
+    { locale: 'fa', pathname: '/about', label: 'English', href: '/en/about' },
+    { locale: 'fa', pathname: '/', label: 'English', href: '/en' },
+    { locale: 'en', pathname: '/en/about', label: 'فارسی', href: '/fa/about' },
   ] as const)(
     'switches $pathname to $href',
     async ({ locale, pathname, label, href }) => {
@@ -40,6 +40,8 @@ describe('NavbarMenu', () => {
     await openMenu('/en/news/1', 'en');
 
     expect(screen.getByRole('link', { name: 'About' })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'FA' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: 'فارسی' }),
+    ).not.toBeInTheDocument();
   });
 });

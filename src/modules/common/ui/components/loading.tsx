@@ -5,10 +5,10 @@ export function Loading() {
     <Center>
       <Spinner
         size='xl'
-        color='nextjp.100'
+        color='pine'
         borderWidth='4px'
         animationDuration='0.65s'
-        css={{ '--spinner-track-color': 'colors.gray.200' }}
+        css={{ '--spinner-track-color': 'colors.sage' }}
       />
     </Center>
   );

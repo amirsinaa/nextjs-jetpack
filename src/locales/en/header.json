@@ -1,5 +1,8 @@
 {
   "home": "Home",
   "about": "About",
-  "menu": "Open menu"
+  "styling": "Styling",
+  "menu": "Open menu",
+  "close-menu": "Close menu",
+  "source": "Source code on GitHub"
 }

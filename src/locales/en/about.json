@@ -1,3 +1,15 @@
 {
-  "about-app": "This is a template application."
+  "title": "The setup work, already done",
+  "intro": "Nextjs Jetpack is a template for new projects. It takes care of the first week: choosing tools, connecting them, and making them work in Persian and English.",
+  "map-title": "Where things go",
+  "app": "Routes only. Pages stay thin and hand over to a module.",
+  "modules": "One folder per feature: components, data, hooks and tests.",
+  "core": "Shared by the whole app: providers, API client, languages and layouts.",
+  "common": "Components and animations that more than one feature uses.",
+  "locales": "All text, one JSON file per topic and language.",
+  "styles": "Fonts and the colors that Chakra UI and Tailwind share.",
+  "server": "An optional Express server, if you need your own.",
+  "tests": "Browser tests that click through the built app.",
+  "missing-title": "Not included",
+  "missing": "There is no sign-in, no database and no sample API yet. Add the ones your project needs."
 }

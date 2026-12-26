@@ -9,8 +9,11 @@ import fa from '@/locales/fa';
 import { localeDirections, routing } from '@/modules/core/i18n/routing';
 import { system } from '@/modules/core/layouts/main-layout/theme';
 import { RtlProvider } from '@/modules/core/rtl-provider';
+import { fontVariables } from '@/styles/fonts';
 
 const messages = { en, fa };
+
+document.documentElement.classList.add(...fontVariables.split(' '));
 
 const preview: Preview = {
   parameters: {

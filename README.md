@@ -98,8 +98,11 @@ src/
 │   │   ├── layouts/
 │   │   ├── rtl-provider/
 │   │   ├── app-provider.tsx
+│   │   ├── project.ts
 │   │   └── query-client-builder.ts
-│   └── home/
+│   ├── about/
+│   ├── home/
+│   └── styling/
 ├── styles/
 ├── types/
 ├── utils/
@@ -113,7 +116,7 @@ stories/
 - `src/modules/core/` is for app-wide infrastructure: providers, API layer, i18n and layouts.
 - `src/modules/common/` is for UI components and animations shared between features.
 - `src/locales/` is for translations.
-- `src/styles/` is for global styles and the Tailwind theme.
+- `src/styles/` is for global styles, fonts and the colors that Chakra-UI and Tailwind share.
 - `src/types/` is for app-wide type declarations.
 - `src/utils/` is for utility functions and test utilities.
 - `src/proxy.ts` handles locale routing.
@@ -184,12 +187,13 @@ import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
 
 const config = defineConfig({
   globalCss: {
-    body: { color: '#333', bg: '#fff' },
+    body: { color: 'ink', bg: 'paper' },
   },
   theme: {
     tokens: {
       colors: {
-        maroon: { 100: { value: '#800000' } },
+        ink: { value: 'var(--color-ink)' },
+        paper: { value: 'var(--color-paper)' },
       },
     },
   },
@@ -197,6 +201,17 @@ const config = defineConfig({
 
 export const system = createSystem(defaultConfig, config);
 ```
+
+The values come from the `@theme` block in `src/styles/globals.css`, so a color you change there changes in Tailwind (`bg-paper`) and in Chakra-UI (`bg='paper'`):
+
+```css
+@theme static {
+  --color-ink: #12241a;
+  --color-paper: #f5f8f0;
+}
+```
+
+Fonts are loaded in `src/styles/fonts.ts`.
 
 #### index.tsx
 
@@ -255,7 +270,7 @@ and export it from the `index.ts` of that locale:
 ```ts
 import dashboard from './dashboard.json';
 
-export default { about, common, dashboard, error, header, home };
+export default { about, common, dashboard, error, home };
 ```
 
 Then use it in your component:
