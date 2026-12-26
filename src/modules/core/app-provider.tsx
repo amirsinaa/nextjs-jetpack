@@ -4,6 +4,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { type ReactNode, Suspense, useState } from 'react';
 
+import { EmotionRegistry } from '@/modules/core/components/emotion-registry';
 import { RouteProgress } from '@/modules/core/components/route-progress';
 import { buildQueryClient } from '@/modules/core/query-client-builder';
 import { RtlProvider } from '@/modules/core/rtl-provider';
@@ -18,12 +19,14 @@ export function AppProvider({ locale, children }: AppProviderProps) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <RtlProvider locale={locale}>
-        <Suspense>
-          <RouteProgress />
-        </Suspense>
-        {children}
-      </RtlProvider>
+      <EmotionRegistry>
+        <RtlProvider locale={locale}>
+          <Suspense>
+            <RouteProgress />
+          </Suspense>
+          {children}
+        </RtlProvider>
+      </EmotionRegistry>
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );
