@@ -1,0 +1,9 @@
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  CYPRESS_INSTALL_BINARY = "0"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
