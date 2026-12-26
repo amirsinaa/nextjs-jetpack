@@ -1,0 +1,14 @@
+{
+  "next": "Every page is routed and rendered here, and prebuilt in both languages.",
+  "intl": "Persian lives at / and English at /en. Text direction, digits and dates follow the language.",
+  "react": "Each feature is a module of its own, with its components, data and tests side by side.",
+  "query": "Fetches and caches your data through axios. The defaults are set in one place.",
+  "motion": "Animates page changes, and gives you Chakra UI boxes that are ready to move.",
+  "storybook": "Shows one component at a time, in either language, without running the app.",
+  "jest": "Runs the unit tests with Testing Library. MSW stands in for your API.",
+  "typescript": "Checks the code and the translations. A mistyped translation key fails the type check.",
+  "chakra": "Accessible components that take their colors and fonts from one theme file.",
+  "tailwind": "Utility classes with the same colors as Chakra UI. Use one of them, or both.",
+  "cypress": "Clicks through the real app in a browser, language switch included.",
+  "biome": "Formats and lints the code. Every pull request has to pass it."
+}

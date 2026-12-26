@@ -1,6 +1,6 @@
 import type { Variants } from 'framer-motion';
 
 export const pageRoutingTransition: Variants = {
-  hidden: { y: 20, opacity: 0 },
-  visible: { y: 0, opacity: 1 },
+  hidden: { y: 16 },
+  visible: { y: 0 },
 };

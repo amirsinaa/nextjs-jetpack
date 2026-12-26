@@ -1,6 +1,6 @@
 {
-  "greetings": "Hi! this is Nextjs jetpack a full featured nextjs template",
-  "sample": "Sample",
-  "tailwind": "Tailwind test box",
-  "lorem": "lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum"
+  "site-name": "Nextjs Jetpack",
+  "description": "A Next.js starter kit with two languages, theming, data fetching and tests already set up.",
+  "copy": "Copy",
+  "copied": "Copied"
 }
