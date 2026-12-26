@@ -1,0 +1,4 @@
+@layer reset, theme, base, tokens, recipes, components, utilities;
+
+@import "tailwindcss";
+@import "nprogress/nprogress.css";
