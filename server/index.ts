@@ -1,36 +1,28 @@
-import express, { Request, Response } from "express";
-const dev = process.env.NODE_ENV !== "production";
-import next from "next";
-import cors from "cors"
+import cors from 'cors';
+import express from 'express';
+import next from 'next';
 
-const app = next({ dev });
-const handle = app.getRequestHandler();
-const port = process.env.NEXT_PUBLIC_PORT || 3000;
+const dev = process.env.NODE_ENV !== 'production';
 
-(async () => {
-  try {
-    await app.prepare();
-    const server = express();
-    server.use(cors()).all("*", (req: Request, res: Response) => {
-      res.header("Access-Control-Allow-Origin", "*");
-      res.header(
-        "Access-Control-Allow-Headers",
-        "Origin, X-Requested-With, Content-Type, Accept, Authorization"
-      );
-      if (req.method == "OPTIONS") {
-        res.header("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
-        return res.status(200).json({});
-      }
-      return handle(req, res);
+async function startServer() {
+  const app = next({ dev });
+  await app.prepare();
 
-    });
+  const port = Number(process.env.PORT || process.env.NEXT_PUBLIC_PORT || 3000);
+  const host = process.env.HOST || undefined;
+  const handle = app.getRequestHandler();
 
-    server.listen(port, (err?: any) => {
-      if (err) throw err;
-      console.log(`> Ready on localhost:${port}`);
-    });
-  } catch (e) {
-    console.error(e);
-    process.exit(1);
-  }
-})();
+  const server = express();
+  server.use(cors());
+  server.all('/{*path}', (req, res) => handle(req, res));
+
+  server.listen({ port, host }, (error?: Error) => {
+    if (error) throw error;
+    console.log(`> Ready on http://localhost:${port}`);
+  });
+}
+
+startServer().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

@@ -1,5 +1,11 @@
 {
-  "i18n-ally.localesPaths": [
-    "locales"
-  ]
+  "editor.tabSize": 2,
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "biomejs.biome",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.biome": "explicit",
+    "source.organizeImports.biome": "explicit"
+  },
+  "i18n-ally.localesPaths": ["src/locales"],
+  "typescript.preferences.importModuleSpecifier": "non-relative"
 }

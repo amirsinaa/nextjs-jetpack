@@ -1,48 +1,37 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "ES2022",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
-    "jsxImportSource": "@emotion/react",
     "skipLibCheck": true,
-    "strict": false,
-    "noImplicitAny": false,
-    "allowSyntheticDefaultImports": true,
-    "forceConsistentCasingInFileNames": true,
+    "strict": true,
     "noEmit": true,
-    "strictBindCallApply": false,
-    "strictNullChecks": false,
-    "strictFunctionTypes": false,
-    "strictPropertyInitialization": false,
-    "alwaysStrict": false,
     "esModuleInterop": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "baseUrl": ".",
-    "jsx": "preserve",
-    "types": ["cypress"],
+    "jsx": "react-jsx",
+    "incremental": true,
+    "types": ["node", "jest", "@testing-library/jest-dom"],
     "paths": {
-      "@/*": ["./*"],
-      "@/root/*": ["./*"],
-      "@/lib/*": ["./lib/*"],
-      "@/api/*": ["./api/*"],
-      "@/pages/*": ["./pages/*"],
-      "@/components/*": ["./components/*"],
-      "@/hooks/*": ["./hooks/*"],
-      "@/modules/*": ["./modules/*"],
-      "@/layouts/*": ["./layouts/*"],
-      "@/services/*": ["./services/*"],
-      "@/styles/*": ["./styles/*"],
-      "@/utils/*": ["./utils/*"],
-      "@/types/*": ["./types/*"],
-      "@/store/*": ["./store/*"],
-      "@/context/*": ["./context/*"],
-      "@/constants/*": ["./constants/*"]
+      "@/*": ["./src/*"],
+      "~/*": ["./public/*"]
     },
-    "incremental": true
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
   },
-  "exclude": ["node_modules"],
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"]
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".storybook/**/*.ts",
+    ".storybook/**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "cypress", "cypress.config.ts"]
 }
