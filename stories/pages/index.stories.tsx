@@ -1,10 +1,12 @@
-import IndexPage from "../../pages/index";
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-export default {
-  title: "Pages/Home",
-  component: IndexPage,
-};
+import { HomePage } from '@/modules/home/components/home-page';
 
-export const HomePage = () => (
-  <IndexPage />
-);
+const meta = {
+  title: 'Pages/Home',
+  component: HomePage,
+} satisfies Meta<typeof HomePage>;
+
+export default meta;
+
+export const Home: StoryObj<typeof meta> = {};

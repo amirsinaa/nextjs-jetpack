@@ -1,20 +1,28 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/amirsinaa/nextjs-jetpack/develop/public/static/images/image-placeholder.png" />
+</p>
+
 # Nextjs Jetpack
 
 Nextjs jetpack is an advanced full-featured, ready-for-production starter to boilerplate your new project with it.
+
+Built on Next.js 16 (App Router), React 19 and TypeScript 7.
 
 🌐 Multi-lingual (support both RTL and LTR).
 
 🌀 Integrated Framer-motion.
 
-🦹🏻‍♀️ Use Chakra-UI or TailwindCSS based on preferences.
+🦹🏻‍♀️ Use Chakra-UI 3 or TailwindCSS 4 based on preferences.
 
-🧪 Integrated Storybook, Cypress, jest and React-testing-library for e2e and unit testing.
+🧪 Integrated Storybook, Cypress, jest, MSW and React-testing-library for e2e and unit testing.
 
 🎠 Integrated React-query and axios with abstracted API layer.
 
-⌨️ Typescript support.
+⌨️ Typescript support, including type-checked translation keys.
 
 ## Install and configuration
+
+You need Node.js 22.12 or newer and [pnpm](https://pnpm.io/installation).
 
 First you need to clone the project
 
@@ -26,401 +34,249 @@ Then you need to install dependencies
 
 ```bash
 cd nextjs-jetpack
-npm install
+pnpm install
 ```
 
-* If you want to pool an API you need to rename `.env.sample` to `.env` and fill below enviroment variables:
+All environment variables are optional. To set them, copy `.env.sample` to `.env`:
 
-```bash
-#your REST-ful api end point
-NEXT_PUBLIC_REST_API_URI=http://api.my-backend.com
-```
+| Variable                        | Purpose                                                    |
+| ------------------------------- | ---------------------------------------------------------- |
+| `NEXT_PUBLIC_REST_API_URI`      | Base URL of your RESTful API                               |
+| `NEXT_PUBLIC_GLOBAL_STALE_TIME` | Default React-query stale time in milliseconds             |
+| `NEXT_PUBLIC_BASE_URL`          | Public URL of the site, used to resolve metadata URLs      |
+| `NEXT_PUBLIC_PORT`              | Port of the custom express server, `PORT` takes precedence |
+| `HOST`                          | Host the custom express server binds to                    |
 
-## Available npm commands
+## Available commands
 
-There are different available pre-configured commands that you can use :
+| Command                     | Description                                                                        |
+| --------------------------- | ---------------------------------------------------------------------------------- |
+| `pnpm dev`                  | Development server                                                                 |
+| `pnpm build`                | Production build                                                                   |
+| `pnpm preview`              | Serve the production build on port 4000                                            |
+| `pnpm dev:with-express`     | Development server on the custom express server in `./server`                      |
+| `pnpm build:with-express`   | Production build including the custom express server                               |
+| `pnpm preview:with-express` | Serve the production build with the custom express server                          |
+| `pnpm lint`                 | Check formatting and lint rules with Biome                                         |
+| `pnpm lint:fix`             | Fix formatting and lint problems                                                   |
+| `pnpm typecheck`            | Type-check the app and the Cypress specs                                           |
+| `pnpm test`                 | Run the unit tests, `pnpm test:watch` re-runs them on change                       |
+| `pnpm e2e`                  | Start the app and open Cypress, after `pnpm build`, `pnpm e2e:ci` runs it headless |
+| `pnpm storybook`            | Run Storybook                                                                      |
+| `pnpm knip`                 | Find unused files, exports and dependencies                                        |
 
-```bash
-npm run dev
-```
-
-For running development environment using nextjs internal express
-
-```bash
-npm run dev:with-express
-```
-
-For running development environment using custom express server located in `./server`
-
-```bash
-npm run build:with-express
-```
-
-For building using custom express server
-
-```bash
-npm run build
-```
-
-For building using nextjs internal express
-
-```bash
-npm run preview
-```
-
-For running a production optimized preview from build command
-
-```bash
-npm run test
-```
-
-For running all the unit tests in the project using jest
-
-```bash
-npm run lint
-```
-
-For linting all files in the project
-
-```bash
-npm run e2e
-```
-
-For running all the End-to-end tests with Cypress
-
-```bash
-npm run storybook
-```
-
-For running storybook
-
+The `pm2-start:*` and `reload:*` commands need [pm2](https://pm2.keymetrics.io/) installed globally, and run the output of `pnpm build:with-express`.
 
 ## Structure
 
 ```bash
-__tests__/
-api
 cypress/
-hooks/
-layouts/
-└── default/
-    ├── components/
-    ├── default.tsx
-    └── theme.tsx
-locales/
-modules/
-├── common/
-│   └── animation/
-└── core/
-    ├── layout/
-    └── rtl-provider/
-pages/
-├── _app.tsx
-├── _document.tsx
-├── _error.tsx
-├── 404.tsx
-└── index.tsx
 public/
 server/
+src/
+├── app/
+│   ├── [locale]/
+│   │   ├── [...rest]/
+│   │   ├── about/
+│   │   ├── tailwind/
+│   │   ├── error.tsx
+│   │   ├── layout.tsx
+│   │   ├── not-found.tsx
+│   │   ├── page.tsx
+│   │   └── template.tsx
+│   └── global-error.tsx
+├── locales/
+├── modules/
+│   ├── common/
+│   │   ├── animation/
+│   │   └── ui/
+│   ├── core/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── i18n/
+│   │   ├── layouts/
+│   │   ├── rtl-provider/
+│   │   ├── app-provider.tsx
+│   │   └── query-client-builder.ts
+│   └── home/
+├── styles/
+├── types/
+├── utils/
+├── instrumentation-client.ts
+└── proxy.ts
 stories/
-styles/
-types/
-utils/
-.env
-cypress.config.ts
-i18n.json
-jest.config.js
-next.config.js
-postcss.config.js
-tailwind.config.js
-tsconfig.json
 ```
 
-* `__tests__` directory is for writing unit tests.
-* `api/` directory is for API layer configuration with a base URL.
-* `cypress/` directory is for cypress configs and writing e2e tests.
-* `hooks/` directory is for general and app wide react custom hooks like a custom hook to access or write in localStorage.
-* `layouts/` directory is where templates are located.
-* `locales/` directory is for adding translations.
-* `modules/` directory is where core , common and other custom modules are located.
-* `pages/` directory is where routes and middlewares are located.
-* `public/` directory is for static publicly accessible assets.
-* `server/` directory is for custom express server.
-* `stories/` directory is for writing storybook stories.
-* `styles/` directory is for global styles and writing custom scss.
-* `types/` directory is for general and app-wide type aliases.
-* `utils/` directory is for utility functions e.g. an url formatter.
-* `cypress.config.ts` is for cypress configuration.
-* `i18n.json` is for translations configuration.
-* `jest.config.js` is for jest configuration.
-* `next.config.js` is for nextjs global configuration.
-* `postcss.config.js` is for pre-processors configuration.
-* `tailwind.config.js` is for tailwind configuration.
-* `tsconfig.json` is for type script configuration.
+- `src/app/` is where routes are located. Keep pages thin and put their content in a module.
+- `src/modules/` is where features are located, one directory per feature.
+- `src/modules/core/` is for app-wide infrastructure: providers, API layer, i18n and layouts.
+- `src/modules/common/` is for UI components and animations shared between features.
+- `src/locales/` is for translations.
+- `src/styles/` is for global styles and the Tailwind theme.
+- `src/types/` is for app-wide type declarations.
+- `src/utils/` is for utility functions and test utilities.
+- `src/proxy.ts` handles locale routing.
+- `src/instrumentation-client.ts` starts the progress bar when a navigation begins.
+- `server/` is for the custom express server.
+- `stories/` is for Storybook stories.
+- `cypress/` is for e2e tests.
+
+### Adding a feature
+
+A feature module only contains the directories it needs:
+
+```bash
+src/modules/<feature>/
+├── __tests__/
+├── api/          # React-query options and requests
+├── components/
+├── data/
+├── hooks/
+├── types/
+└── utils/
+```
 
 ## Data fetching
 
-Nextjs Jetpack uses [react-query](https://tanstack.com/query/v4/docs/overview) as the data-fetching solution and [axios](https://axios-http.com/docs/intro) as the HTTP client
+Nextjs Jetpack uses [react-query](https://tanstack.com/query/latest) as the data-fetching solution and [axios](https://axios-http.com/docs/intro) as the HTTP client
+
+```tsx
+// src/modules/post/api/index.ts
+import { queryOptions } from '@tanstack/react-query';
+
+import api from '@/modules/core/api/axios';
+
+export const postQueries = {
+  detail: (id: string) =>
+    queryOptions({
+      queryKey: ['post', id],
+      queryFn: async () => (await api.get(`/posts/${id}`)).data,
+    }),
+};
+```
 
 ## Path aliases
 
-You can access different routes with configured route aliases.
-for every essential directory listed above there is a pre-configured route alias
+- `@/*` points to `src/*`
+- `~/*` points to `public/*`
 
-* `@/api/` axios API layer
-* `@/pages/` nextjs pages
-* `@/hooks/` hooks directory
-* `@/modules/` modules directory
+For example `import api from '@/modules/core/api/axios'` works from any directory. You can change the aliases in `./tsconfig.json`, and in `./jest.config.js` for the unit tests.
 
-and so on ....
+## Layouts
 
-Using route aliases makes it easier and cleaner to access different essential routes and components
-
-For example lets say you are in : `./modules/some-modules/components/component-a/index.tsx` and you want to import a hook from general hooks directory without route aliases you end up with something like this : `import { hookA } from ../../../../hooks/hook-a` thats ugly and confusing !.
-with the help of route alias you can write : `import { hookA } from '@/hooks/hook-a`.
-Now, thats something you can call a readable code
-
-if you want to add more route aliases or change some you can find it in `./tsconfig.json`
-
-You can write new templates or clone existing ones under the `./layouts` directory there's a default template already available that you can get inspired from.
-
-Templates must be structured as below:
+Layouts live in `src/modules/core/layouts`. Each one has its own components and Chakra-UI theme:
 
 ```bash
-layouts/
-└── layout/
+src/modules/core/layouts/
+└── main-layout/
     ├── components/
-    ├── font-face.tsx
-    ├── layout.tsx
-    └── theme.tsx
+    ├── index.tsx
+    └── theme.ts
 ```
 
-#### Components
+#### theme.ts
 
-This folder contains any template-related components like `footer` , `header` etc.
-
-For example:
+This file contains your layout variables, colors etc
 
 ```tsx
-//./layouts/layout/components/footer
-import {
-  Stack,
-  Text,
-  Flex
-} from "@chakra-ui/react";
+import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
 
-const Footer = () => {
-  return (
-    <Stack
-      as="footer"
-      isInline
-      spacing={[1, 2]}
-      p={4}
-      justifyContent="space-between"
-      alignItems="center"
-      w={["100%", "85%", "80%"]}
-      maxW={1200}
-      mx="auto"
-    >
-      <Flex
-        flexDirection={["column", "column", "row"]}
-        flexFlow={["column-reverse", "column-reverse"]}
-        justifyContent={["center", "space-between"]}
-        alignItems="center"
-        w="100%"
-      >
-        <Text
-          textAlign="center"
-          fontSize="sm"
-          color="gray.500"
-        >
-          © {new Date().getFullYear()}
-        </Text>
-      </Flex>
-    </Stack>
-  );
-};
-
-export default Footer;
-
-```
-
-#### font-face.tsx
-
-This optional file is responsible for adding custom web fonts to a template if that's what you need.
-
-For example:
-
-```tsx
-import { Global } from "@emotion/react"
-
-const Fonts = () => (
-  <Global
-    styles={`
-      @font-face {
-          font-family: 'some-web-font';
-          src: url("../../static/fonts/some-web-font/woff2/some-web-font.woff2") format("woff2");
-          font-weight: 500;
-          font-style: normal;
-        }
-      `}
-  />
-)
-export default Fonts
-```
-
-#### theme.tsx
-
-This file contains your template variables,colors etc
-
-For example:
-
-```tsx
-import { extendTheme } from "@chakra-ui/react";
-
-export const theme = extendTheme({
-  styles: {
-    global: (props) => ({
-      body: {
-        color: '#333',
-        bg: '#fff',
-        fontSize: "1.2em",
-      },
-      a: {
-        color: "green.600",
-        transition: "color 0.25s",
-        transitionTimingFunction: "ease-out",
-        fontWeight: "500",
-        _hover: {
-          color: "green.600",
-        },
-      },
-    }),
+const config = defineConfig({
+  globalCss: {
+    body: { color: '#333', bg: '#fff' },
   },
-  colors: {
-    maroon: {
-      100: "#800000",
-      200: "#800000",
-      800: "#ffffff"
-    }
+  theme: {
+    tokens: {
+      colors: {
+        maroon: { 100: { value: '#800000' } },
+      },
+    },
   },
-  icons: {
-    close: {
-      path: (
-        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
-      ),
-      viewBox: "0 0 24 24"
-    }
-  }
 });
+
+export const system = createSystem(defaultConfig, config);
 ```
 
-#### layout.tsx
+#### index.tsx
 
-This is the template main file that every other template components/dependencies will be used/called here.
-
-For example:
+This is the main file of the layout, where its components and theme are used
 
 ```tsx
+'use client';
 
-import { NextJsPageRoutingTransition } from "@/modules/common/animation/framer-motion/components/transitions";
-import { MotionBox } from "@/modules/common/animation/framer-motion/components/chakra-factory";
-import { ChakraProvider, Box } from "@chakra-ui/react";
-import Footer from "./components/footer";
-import { theme } from "./theme";
-import Fonts from "./font-face";
+import { Box, ChakraProvider } from '@chakra-ui/react';
+import type { ReactNode } from 'react';
 
-const Layout = ({ children }) => {
+import { system } from './theme';
+
+export function SampleLayout({ children }: { children: ReactNode }) {
   return (
-    <ChakraProvider theme={theme} resetCSS={true}>
-      <Fonts />
-      <MotionBox
-        initial="hidden"
-        animate="visible"
-        variants={NextJsPageRoutingTransition}
-        className="layout1"
-        textAlign="center"
-        fontSize="lg"
-        w={["100%", "95%", "90%", "85%", "80%", "75%", "70%"]}
-        maxW={1200}
-        mx="auto"
-      >
-        <Box pt='7rem' pb={10}>
-          {children}
-        </Box>
-      </MotionBox>
-      <Footer />
+    <ChakraProvider value={system}>
+      <Box as='main'>{children}</Box>
     </ChakraProvider>
   );
-};
-
-export default Layout;
+}
 ```
 
-* **This file should be named what ever the template parent folder name is.**
+## RTL
+
+The text direction comes from `localeDirections` in `src/modules/core/i18n/routing.ts`. Use logical properties so that styles follow it:
+
+- Chakra-UI: `ms`, `me`, `ps`, `pe` and `textAlign='start'` instead of `ml`, `mr`, `pl`, `pr` and `textAlign='left'`
+- Tailwind: `ms-4`, `me-4`, `ps-4`, `pe-4` and `text-start` instead of `ml-4`, `mr-4`, `pl-4`, `pr-4` and `text-left`
 
 ## Framer motion
 
-You can use [Framer-motion](https://www.framer.com/motion/) in your components the only thing you need to do is writing your animation object in `./modules/common/animation/framer-motion/transitions.tsx` and pass that object to your component.
-See [Framer-motion document for more information](https://www.framer.com/developers/guides/)
+You can use [Framer-motion](https://motion.dev/docs/react) in your components. Write your animation object in `src/modules/common/animation/framer-motion/components/transitions.ts` and pass it to your component.
 
-Also you can use and develop more integrated Chakra-UI + Framer-motion components from `./modules/common/animations/chakra-factory`, below is available components :
+Integrated Chakra-UI + Framer-motion components are available in `src/modules/common/animation/framer-motion/components/chakra-factory.tsx`:
 
-* `MotionBox` -> Chakra-ui `<Box>` component
-* `MotionFlex` -> Chakra-ui `<Flex>` component
-* `MotionImage` -> Chakra-ui `<Image>` component
+- `MotionBox` -> Chakra-ui `<Box>` component
+- `MotionFlex` -> Chakra-ui `<Flex>` component
+- `MotionImage` -> Chakra-ui `<Image>` component
 
 ## Translations
-Some english and persian sample translations are already available in `./locales/en` and `./locales/fa`
-You can add new translations and modify existing translations in `./locales`. in order to add new translations you need to create namespaces json files that contains translation string and specify with route should use that namespace in `./i18.json`
 
-After that you can use the `useTranslation()` custom hook in your page and pass the namespace
+Translations use [next-intl](https://next-intl.dev). English and persian samples are available in `src/locales/en` and `src/locales/fa`. Persian is the default locale and has no URL prefix, English is served from `/en`.
 
-For exampple :
+To add a namespace, create its json file in every locale:
 
 ```json
-// ./locales/en/dashboard.json
+// src/locales/en/dashboard.json
 {
   "accessDenied": "Access denied, for viewing this page you need to be logged in.",
-  "dashboard": "Dashboard",
-  "login": "Login",
-  "logout": "Logout"
+  "login": "Login"
 }
 ```
 
-```json
-//./i18n.json
-{
-  "locales": ["fa", "en"],
-  "defaultLocale": "fa",
-  "pages": {
-    "/dashboard": ["dashboard"],
-  }
-}
+and export it from the `index.ts` of that locale:
+
+```ts
+import dashboard from './dashboard.json';
+
+export default { about, common, dashboard, error, header, home };
 ```
+
+Then use it in your component:
 
 ```tsx
-import useTranslation from 'next-translate/useTranslation';
+import { useTranslations } from 'next-intl';
 
-export const Dashboard: NextPage = () => {
-  const { data: session, status } = useSession();
-    return (
-      <>
-        <Alert status='warning'>
-          <AlertIcon />
-          <AlertTitle>{t('accessDenied')} !</AlertTitle>
-        </Alert>
-        <br />
-        <Button onClick={() => signIn()}>{t('login')}</Button>
-      </>
-    )
+export function Dashboard() {
+  const t = useTranslations('dashboard');
+
+  return <p>{t('accessDenied')}</p>;
 }
 ```
 
+Use `Link`, `useRouter` and `usePathname` from `@/modules/core/i18n/navigation` instead of the Next.js ones to stay in the active locale.
 
+To add a locale, add it to `src/modules/core/i18n/routing.ts` and `src/modules/core/i18n/messages.ts`. A unit test makes sure that every locale has the same keys.
 
-## Todo 
+## Todo
+
 1. Add Next-auth to handle authentication
-    * add a protected route
+   - add a protected route
 2. Add a sample blog module using `jsonplaceholder.typicode.com`
-    * demonstrate different nextjs data fetching methods `SSR`,`CSR`,`ISR`
+   - demonstrate different nextjs data fetching methods `SSR`,`CSR`,`ISR`
